@@ -2,7 +2,15 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { positiveInt, safeDisplayName, explainFailure } = require('../bot');
+const { positiveInt, safeDisplayName, explainFailure, readBotToken } = require('../bot');
+
+test('readBotToken accepts common environment variable names', () => {
+  assert.equal(readBotToken({ DISCORD_TOKEN: 'a' }), 'a');
+  assert.equal(readBotToken({ DISCORD_BOT_TOKEN: 'b' }), 'b');
+  assert.equal(readBotToken({ BOT_TOKEN: 'c' }), 'c');
+  assert.equal(readBotToken({ TOKEN: 'd' }), 'd');
+  assert.equal(readBotToken({}), undefined);
+});
 
 test('positiveInt accepts only positive safe integers and otherwise uses fallback', () => {
   assert.equal(positiveInt('12', 4), 12);

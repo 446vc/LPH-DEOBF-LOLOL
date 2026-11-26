@@ -11,8 +11,12 @@ const { spawn } = require('node:child_process');
 const { Client, GatewayIntentBits, AttachmentBuilder, REST, Routes, SlashCommandBuilder } = require('discord.js');
 
 const ROOT = __dirname;
-const TOKEN = process.env.DISCORD_TOKEN;
-const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
+
+function readBotToken(env) {
+  return env.DISCORD_TOKEN || env.DISCORD_BOT_TOKEN || env.BOT_TOKEN || env.TOKEN;
+}
+
+const TOKEN = readBotToken(process.env);
 const GUILD_ID = process.env.DISCORD_GUILD_ID;
 const MAX_INPUT_BYTES = positiveInt(process.env.MAX_INPUT_MB, 8) * 1024 * 1024;
 const MAX_OUTPUT_BYTES = positiveInt(process.env.MAX_OUTPUT_MB, 8) * 1024 * 1024;
@@ -33,11 +37,11 @@ const command = new SlashCommandBuilder()
     .setDescription('The .lua or .luau file to process')
     .setRequired(true));
 
-async function registerCommand() {
+async function registerCommand(applicationId) {
   const rest = new REST({ version: '10' }).setToken(TOKEN);
   const route = GUILD_ID
-    ? Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID)
-    : Routes.applicationCommands(CLIENT_ID);
+    ? Routes.applicationGuildCommands(applicationId, GUILD_ID)
+    : Routes.applicationCommands(applicationId);
   await rest.put(route, { body: [command.toJSON()] });
   console.log(`Registered /deobfuscate ${GUILD_ID ? `in guild ${GUILD_ID}` : 'globally'}.`);
 }
@@ -133,15 +137,24 @@ function explainFailure(stderr, code) {
 class UserError extends Error {}
 
 async function main() {
-  if (!TOKEN || !CLIENT_ID) {
-    console.error('Set DISCORD_TOKEN and DISCORD_CLIENT_ID in your environment (see .env.example).');
+  if (!TOKEN) {
+    console.error('Set a bot token using DISCORD_TOKEN, DISCORD_BOT_TOKEN, BOT_TOKEN, or TOKEN.');
     process.exitCode = 1;
     return;
   }
 
-  await registerCommand();
   const client = new Client({ intents: [GatewayIntentBits.Guilds] });
-  client.once('ready', ready => console.log(`Ready as ${ready.user.tag}.`));
+  client.once('ready', async ready => {
+    console.log(`Ready as ${ready.user.tag}.`);
+    try {
+      await registerCommand(ready.application.id);
+      console.log(`Registered /deobfuscate ${GUILD_ID ? `in guild ${GUILD_ID}` : 'globally'}.`);
+    } catch (error) {
+      console.error('Could not register /deobfuscate:', error.message || error);
+      process.exitCode = 1;
+      await ready.destroy();
+    }
+  });
   client.on('interactionCreate', async interaction => {
     if (!interaction.isChatInputCommand() || interaction.commandName !== 'deobfuscate') return;
     await interaction.deferReply({ ephemeral: true });
@@ -202,4 +215,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { positiveInt, safeDisplayName, explainFailure, start: main };
+module.exports = { positiveInt, safeDisplayName, explainFailure, readBotToken, start: main };
