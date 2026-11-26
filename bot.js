@@ -202,4 +202,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { positiveInt, safeDisplayName, explainFailure };
+module.exports = { positiveInt, safeDisplayName, explainFailure, start: main };

@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node deob.js",
     "start:bot": "node bot.js",
+    "start:hostship": "ts-node --esm bot.mts",
     "test": "node --test"
   },
   "keywords": ["luraph", "deobfuscator", "roblox", "luau", "discord-bot"],
@@ -19,6 +20,8 @@
   },
   "dependencies": {
     "discord.js": "^14.22.1",
-    "dotenv": "^16.6.1"
+    "dotenv": "^16.6.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
 }
