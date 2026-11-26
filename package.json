@@ -2,7 +2,7 @@
   "name": "lph-deobfuscator-discord-bot",
   "version": "2.0.0",
   "description": "Luraph/Lua deobfuscation tools and a Discord slash-command bot",
-  "main": "deob.js",
+  "main": "bot.js",
   "bin": {
     "deob": "./deob.js"
   },
