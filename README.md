@@ -12,6 +12,8 @@ Requirements: Node.js 18.17+, Python 3.10+, and the bundled Luau binaries for yo
 4. Start the bot: `npm run start:bot`. It registers `/deobfuscate` on startup. Global command registration can take a while to appear; guild commands appear faster.
 5. In Discord, run `/deobfuscate` and attach a `.lua` or `.luau` file. The bot replies privately with `deobfuscated.luau`.
 
+For HostShip's supplied Node egg, set **Main File** to `bot.mts`. Its startup script's quoted `"*.js"` check sends files to `ts-node --esm`; this TypeScript ESM shim then starts `bot.js`. The egg's 16-character Main File limit is no problem. For a normal Node startup command, use `node bot.js` or `npm run start:bot`. `deob.js` is the standalone CLI, not the Discord bot.
+
 Configuration options in `.env`:
 
 - `MAX_INPUT_MB` — maximum downloaded attachment size (default 8 MB).
