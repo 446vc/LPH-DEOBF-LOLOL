@@ -1,0 +1,24 @@
+{
+  "name": "lph-deobfuscator-discord-bot",
+  "version": "2.0.0",
+  "description": "Luraph/Lua deobfuscation tools and a Discord slash-command bot",
+  "main": "deob.js",
+  "bin": {
+    "deob": "./deob.js"
+  },
+  "scripts": {
+    "start": "node deob.js",
+    "start:bot": "node bot.js",
+    "test": "node --test"
+  },
+  "keywords": ["luraph", "deobfuscator", "roblox", "luau", "discord-bot"],
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "discord.js": "^14.22.1",
+    "dotenv": "^16.6.1"
+  }
+}
