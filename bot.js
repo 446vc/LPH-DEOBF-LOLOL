@@ -12,7 +12,13 @@ const { Client, GatewayIntentBits, AttachmentBuilder, REST, Routes, SlashCommand
 
 const ROOT = __dirname;
 
-function readBotToken(env) {
+function readBotToken(env = process.env, tokenFile = path.join(ROOT, 'token.txt')) {
+  try {
+    const token = fs.readFileSync(tokenFile, 'utf8').trim();
+    if (token) return token;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   return env.DISCORD_TOKEN || env.DISCORD_BOT_TOKEN || env.BOT_TOKEN || env.TOKEN;
 }
 

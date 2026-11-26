@@ -8,7 +8,7 @@ Requirements: Node.js 18.17+, Python 3.10+, and the bundled Luau binaries for yo
 
 1. Create a bot application in the [Discord Developer Portal](https://discord.com/developers/applications), add the bot to your server with the `applications.commands` and `bot` scopes, and copy its bot token.
 2. Install packages: `npm install`.
-3. Copy `.env.example` to `.env` and set your bot token as `DISCORD_TOKEN` (the bot also accepts `DISCORD_BOT_TOKEN`, `BOT_TOKEN`, or `TOKEN`). The application ID is read from the logged-in bot automatically. For fast command propagation while testing, set `DISCORD_GUILD_ID` to your test server ID. Do not commit `.env` or share the bot token.
+3. Put the bot token on one line in `token.txt` at the project root (no quotes); this file is git-ignored and takes precedence. Alternatively, set `DISCORD_TOKEN` in `.env` or use `DISCORD_BOT_TOKEN`, `BOT_TOKEN`, or `TOKEN` as an environment variable. The application ID is read from the logged-in bot automatically. For fast command propagation while testing, set `DISCORD_GUILD_ID` to your test server ID. Never commit or share the token.
 4. Start the bot: `npm start` (or `npm run start:bot`). It registers `/deobfuscate` on startup. Global command registration can take a while to appear; guild commands appear faster.
 5. In Discord, run `/deobfuscate` and attach a `.lua` or `.luau` file. The bot replies privately with `deobfuscated.luau`.
 

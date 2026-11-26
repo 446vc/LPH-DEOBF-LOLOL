@@ -2,14 +2,29 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { positiveInt, safeDisplayName, explainFailure, readBotToken } = require('../bot');
 
-test('readBotToken accepts common environment variable names', () => {
-  assert.equal(readBotToken({ DISCORD_TOKEN: 'a' }), 'a');
-  assert.equal(readBotToken({ DISCORD_BOT_TOKEN: 'b' }), 'b');
-  assert.equal(readBotToken({ BOT_TOKEN: 'c' }), 'c');
-  assert.equal(readBotToken({ TOKEN: 'd' }), 'd');
-  assert.equal(readBotToken({}), undefined);
+test('readBotToken prefers token.txt and accepts common environment variable names', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lph-token-test-'));
+  const missing = path.join(dir, 'missing.txt');
+  try {
+    assert.equal(readBotToken({ DISCORD_TOKEN: 'a' }, missing), 'a');
+    assert.equal(readBotToken({ DISCORD_BOT_TOKEN: 'b' }, missing), 'b');
+    assert.equal(readBotToken({ BOT_TOKEN: 'c' }, missing), 'c');
+    assert.equal(readBotToken({ TOKEN: 'd' }, missing), 'd');
+    assert.equal(readBotToken({}, missing), undefined);
+
+    const tokenFile = path.join(dir, 'token.txt');
+    fs.writeFileSync(tokenFile, '  file-token\n', { mode: 0o600 });
+    assert.equal(readBotToken({ TOKEN: 'env-token' }, tokenFile), 'file-token');
+    fs.writeFileSync(tokenFile, '  \n');
+    assert.equal(readBotToken({ TOKEN: 'env-token' }, tokenFile), 'env-token');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('positiveInt accepts only positive safe integers and otherwise uses fallback', () => {
