@@ -9,7 +9,7 @@ Requirements: Node.js 18.17+, Python 3.10+, and the bundled Luau binaries for yo
 1. Create a bot application in the [Discord Developer Portal](https://discord.com/developers/applications), add the bot to your server with the `applications.commands` and `bot` scopes, and copy its bot token and application/client ID.
 2. Install packages: `npm install`.
 3. Copy `.env.example` to `.env` and set `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`. For fast command propagation while testing, set `DISCORD_GUILD_ID` to your test server ID. Do not commit `.env` or share the bot token.
-4. Start the bot: `npm run start:bot`. It registers `/deobfuscate` on startup. Global command registration can take a while to appear; guild commands appear faster.
+4. Start the bot: `npm start` (or `npm run start:bot`). It registers `/deobfuscate` on startup. Global command registration can take a while to appear; guild commands appear faster.
 5. In Discord, run `/deobfuscate` and attach a `.lua` or `.luau` file. The bot replies privately with `deobfuscated.luau`.
 
 For HostShip's supplied Node egg, set **Main File** to `bot.mts`. Its startup script's quoted `"*.js"` check sends files to `ts-node --esm`; this TypeScript ESM shim then starts `bot.js`. The egg's 16-character Main File limit is no problem. For a normal Node startup command, use `node bot.js` or `npm run start:bot`. `deob.js` is the standalone CLI, not the Discord bot.

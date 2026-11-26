@@ -7,8 +7,9 @@
     "deob": "./deob.js"
   },
   "scripts": {
-    "start": "node deob.js",
+    "start": "node bot.js",
     "start:bot": "node bot.js",
+    "start:cli": "node deob.js",
     "start:hostship": "ts-node --esm bot.mts",
     "test": "node --test"
   },
